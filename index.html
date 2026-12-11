@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Shreedhar Suragond — Software Engineer portfolio">
-<title>Shreedhar Suragond · Software Engineer</title>
+<meta name="description" content="Shreedhar Shivanand Suragond — Full-Stack Software Engineer portfolio. React.js, TypeScript, Java (Spring Boot), Go (Chi/Gin), PostgreSQL, MongoDB, Docker, Kubernetes, and GitHub Actions.">
+<title>Shreedhar Suragond · Full-Stack Software Engineer</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,73 +20,108 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
+button{font:inherit;color:inherit}
 ::selection{background:rgba(96,165,250,.3)}
 #grid{position:fixed;inset:0;z-index:-5;opacity:.23;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 #glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-3;background:radial-gradient(circle,rgba(59,130,246,.13),transparent 68%);transform:translate(-50%,-50%)}
 .noise{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .container{width:min(var(--max),calc(100% - 40px));margin:auto}
-nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1050px,calc(100% - 28px));z-index:15;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 12px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(6,8,18,.68);backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
-.logo{font-family:"JetBrains Mono";font-weight:600;color:var(--cyan);letter-spacing:-.05em}
-.navlinks{display:flex;gap:24px;color:#aeb8cc;font-size:14px}
-.navlinks a{transition:.25s} .navlinks a:hover{color:white}
-.navbtn{padding:8px 13px;border:1px solid var(--line);border-radius:11px;font-size:13px;color:#dbeafe}
-.hero{min-height:100vh;display:grid;align-items:center;padding:140px 0 80px;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1080px,calc(100% - 28px));z-index:15;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(6,8,18,.76);backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.28)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono";font-weight:600;color:var(--cyan);letter-spacing:-.05em;flex-shrink:0}
+.logo-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(96,165,250,.55);box-shadow:0 0 18px rgba(96,165,250,.25);display:block;transition:transform .25s,border-color .25s}
+.logo:hover .logo-avatar{transform:scale(1.06);border-color:var(--cyan)}
+.navlinks{display:flex;gap:20px;color:#aeb8cc;font-size:14px}
+.navlinks a{transition:.25s;white-space:nowrap} .navlinks a:hover{color:white}
+.navbtn{padding:8px 13px;border:1px solid var(--line);border-radius:11px;font-size:13px;color:#dbeafe;white-space:nowrap;flex-shrink:0}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.menu-toggle{display:none;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:transparent;font-size:13px;color:#dbeafe;cursor:pointer}
+.mobile-drawer{display:none;position:fixed;top:76px;left:50%;transform:translateX(-50%);width:min(1080px,calc(100% - 28px));z-index:14;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(8,12,24,.96);backdrop-filter:blur(18px);flex-wrap:wrap;gap:8px}
+.mobile-drawer.open{display:flex}
+.mobile-drawer a{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:#cbd5e1}
+.hero{min-height:100vh;display:grid;align-items:center;padding:132px 0 80px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(103,232,249,.16);border-radius:999px;background:rgba(103,232,249,.04);font:12px "JetBrains Mono";color:var(--cyan);margin-bottom:22px}
 .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 15px var(--green);animation:pulse 1.7s infinite}
-h1{font-size:clamp(52px,7.2vw,96px);line-height:.94;letter-spacing:-.075em;max-width:850px}
-.gradient{background:linear-gradient(100deg,#fff 20%,#9bc7ff 55%,#9b8cff);background-clip:text;color:transparent}
-.hero p{max-width:650px;color:var(--muted);font-size:18px;margin:26px 0 30px}
+h1{font-size:clamp(48px,6.8vw,86px);line-height:.95;letter-spacing:-.065em;max-width:850px}
+.gradient{background:linear-gradient(100deg,#fff 20%,#9bc7ff 55%,#9b8cff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-copy>p{max-width:640px;color:var(--muted);font-size:17px;margin:24px 0 28px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 17px;border-radius:13px;border:1px solid var(--line);transition:.25s;cursor:pointer}
 .btn.primary{background:#eaf3ff;color:#07101e;font-weight:700;border-color:#eaf3ff}
 .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.meta{display:flex;gap:24px;margin-top:28px;color:#7e8aa1;font:12px "JetBrains Mono";flex-wrap:wrap}
-.terminal{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,24,44,.93),rgba(7,11,23,.95));box-shadow:0 30px 100px rgba(0,0,0,.4);overflow:hidden;transform:perspective(1000px) rotateY(-5deg);transition:transform .3s}
+.meta{display:flex;gap:10px;margin-top:26px;color:#8fa1bd;font:11px "JetBrains Mono";flex-wrap:wrap}
+.meta span{padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02)}
+.hero-side{display:grid;gap:16px}
+.profile-card{display:grid;grid-template-columns:124px 1fr;gap:18px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,24,44,.92),rgba(7,11,23,.95));box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.profile-photo{width:124px;height:152px;border-radius:16px;object-fit:cover;object-position:52% 8%;border:1px solid rgba(148,163,184,.25);display:block}
+.profile-kicker{font:10px "JetBrains Mono";color:var(--cyan);letter-spacing:.06em;margin-bottom:6px}
+.profile-info strong{display:block;font-size:18px;line-height:1.25;letter-spacing:-.03em}
+.hero .profile-info p{font-size:12px;color:var(--muted);margin:8px 0 12px;max-width:none}
+.profile-meta{display:flex;gap:8px;flex-wrap:wrap}
+.profile-meta span{font:10px "JetBrains Mono";color:#cbd5e1;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#0c1324}
+.terminal{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,24,44,.93),rgba(7,11,23,.95));box-shadow:0 30px 100px rgba(0,0,0,.4);overflow:hidden;transform:perspective(1000px) rotateY(-4deg);transition:transform .3s}
 .termbar{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px}
 .termbar i{width:9px;height:9px;border-radius:50%;background:#475569}
 .term-title{margin-left:8px;font:11px "JetBrains Mono";color:#65738d}
-.term-body{padding:25px;font:13px/2 "JetBrains Mono";min-height:380px}
+.term-body{padding:20px 24px;font:13px/1.85 "JetBrains Mono";min-height:275px}
 .prompt{color:var(--cyan)} .ok{color:var(--green)} .dim{color:#64748b}
 .cursor{display:inline-block;width:8px;height:16px;background:var(--cyan);vertical-align:-3px;animation:blink 1s steps(2) infinite}
-.section{padding:120px 0}
+.section{padding:110px 0}
 .section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:44px}
 .kicker{font:12px "JetBrains Mono";color:var(--cyan);margin-bottom:9px}
-h2{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.055em}
-.section-head p{max-width:420px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:100px}
-.stat{padding:28px;border-right:1px solid var(--line);background:rgba(255,255,255,.015)}
-.stat:last-child{border-right:0} .stat strong{display:block;font-size:34px;letter-spacing:-.05em} .stat span{color:var(--muted);font-size:13px}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.055em}
+.section-head p{max-width:460px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:88px}
+.stat{padding:26px;border-right:1px solid var(--line);background:rgba(255,255,255,.015)}
+.stat:last-child{border-right:0} .stat strong{display:block;font-size:30px;letter-spacing:-.05em} .stat span{color:var(--muted);font-size:13px}
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(145deg,rgba(17,25,46,.8),rgba(8,12,24,.8));overflow:hidden;transition:transform .3s,border-color .3s}
+.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(145deg,rgba(17,25,46,.82),rgba(8,12,24,.85));overflow:hidden;transition:transform .3s,border-color .3s;cursor:pointer;display:flex;flex-direction:column}
+.card.featured{grid-column:1 / -1}
 .card:before{content:"";position:absolute;inset:-100px;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(96,165,250,.14),transparent 28%);opacity:0;transition:.3s}
-.card:hover:before{opacity:1} .card:hover{border-color:rgba(96,165,250,.35);transform:translateY(-7px)}
+.card:hover:before{opacity:1} .card:hover{border-color:rgba(96,165,250,.35);transform:translateY(-6px)}
 .card>*{position:relative}
+.project-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:34px}
 .project-no{font:11px "JetBrains Mono";color:#59677f}
-.card h3{font-size:26px;margin:42px 0 9px;letter-spacing:-.04em}
-.card p{color:var(--muted);font-size:14px;min-height:66px}
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:22px} .tag{padding:6px 9px;border:1px solid var(--line);border-radius:8px;font:10px "JetBrains Mono";color:#aeb9cc}
+.project-role{font:10px "JetBrains Mono";color:var(--cyan);padding:4px 9px;border:1px solid rgba(103,232,249,.2);border-radius:999px;background:rgba(103,232,249,.05)}
+.project-scope{font:10px "JetBrains Mono";color:#c4b5fd;padding:4px 9px;border:1px solid rgba(167,139,250,.22);border-radius:999px;background:rgba(167,139,250,.06)}
+.card h3{font-size:24px;margin:20px 0 10px;letter-spacing:-.035em;line-height:1.2}
+.project-summary{color:#b6c3d8;font-size:14px;margin-bottom:16px}
+.project-points{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+.project-points li{position:relative;padding-left:16px;font-size:13px;color:var(--muted)}
+.project-points li:before{content:"▸";position:absolute;left:0;color:var(--cyan);font-size:12px}
+.project-points b{color:#dde7f6;font-weight:600}
+.project-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.project-layer{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(9,14,28,.7)}
+.project-layer span{display:block;font:10px "JetBrains Mono";color:var(--cyan);margin-bottom:4px}
+.project-layer small{display:block;font-size:12px;color:#9eb0c9;line-height:1.45}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:8px} .tag{padding:6px 9px;border:1px solid var(--line);border-radius:8px;font:10px "JetBrains Mono";color:#aeb9cc;background:rgba(11,18,34,.6)}
 .arrow{position:absolute;right:24px;top:23px;font-size:20px;color:#73819a;transition:.3s} .card:hover .arrow{transform:translate(4px,-4px);color:white}
-.arch{border:1px solid var(--line);border-radius:26px;padding:35px;background:rgba(10,15,29,.65);overflow:hidden}
-.arch-flow{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;gap:8px}
-.node{padding:20px 13px;text-align:center;border:1px solid var(--line);border-radius:16px;background:#0c1324;font:12px "JetBrains Mono";position:relative}
+.arch{border:1px solid var(--line);border-radius:26px;padding:34px;background:rgba(10,15,29,.68);overflow:hidden}
+.arch-flow{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr 48px 1fr;align-items:center;gap:8px}
+.node{padding:18px 12px;text-align:center;border:1px solid var(--line);border-radius:16px;background:#0c1324;font:12px "JetBrains Mono";position:relative}
 .node b{display:block;font:600 15px Inter;margin-bottom:4px} .arrowline{height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);position:relative;animation:flow 2s linear infinite}
-.node small{color:var(--muted)}
-.arch-caption{display:flex;justify-content:space-between;margin-top:28px;color:var(--muted);font-size:13px}
+.node small{color:var(--muted);display:block;line-height:1.4}
+.arch-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.arch-pillar{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(7,11,22,.7)}
+.arch-pillar span{font:10px "JetBrains Mono";color:var(--cyan);display:block;margin-bottom:6px}
+.arch-pillar h3{font-size:16px;margin-bottom:6px}
+.arch-pillar p{font-size:13px;color:var(--muted)}
+.arch-caption{display:flex;justify-content:space-between;margin-top:24px;color:var(--muted);font-size:13px;gap:12px;flex-wrap:wrap}
 .timeline{position:relative;margin-left:10px;padding-left:38px;border-left:1px solid var(--line)}
-.titem{position:relative;padding:0 0 48px} .titem:before{content:"";position:absolute;left:-44px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:0 0 18px rgba(96,165,250,.6)}
-.tdate{font:11px "JetBrains Mono";color:var(--cyan)} .titem h3{font-size:22px;margin:7px 0 2px} .titem .company{color:#b5c1d5;font-size:14px} .titem p{color:var(--muted);margin-top:9px;max-width:620px}
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.skillbox{border:1px solid var(--line);border-radius:18px;padding:21px;background:rgba(255,255,255,.015)} .skillbox h3{font-size:14px;margin-bottom:14px} .skillbox div{display:flex;flex-wrap:wrap;gap:7px} .skillbox span{font:11px "JetBrains Mono";color:#9aa8bf;padding:6px 8px;background:#0c1324;border-radius:7px}
+.titem{position:relative;padding:0 0 48px} .titem:last-child{padding-bottom:0}
+.titem:before{content:"";position:absolute;left:-44px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:0 0 18px rgba(96,165,250,.6)}
+.tdate{font:11px "JetBrains Mono";color:var(--cyan)} .titem h3{font-size:22px;margin:7px 0 2px} .titem .company{color:#b5c1d5;font-size:14px} .titem p{color:var(--muted);margin-top:9px;max-width:740px}
+.tlist{margin-top:14px;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:8px;max-width:820px}
+.tlist b{color:#e2ebfa}
 .learn{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} .lesson{padding:25px;border-top:1px solid var(--line)} .lesson b{font:11px "JetBrains Mono";color:var(--cyan)} .lesson h3{font-size:17px;margin:17px 0 7px} .lesson p{font-size:13px;color:var(--muted)}
-.contact{padding:120px 0 80px} .contact-box{border:1px solid var(--line);border-radius:30px;padding:70px 55px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(96,165,250,.1),transparent 50%),#0a1020} .contact-box h2{font-size:clamp(48px,8vw,100px)} .contact-box p{color:var(--muted);max-width:550px;margin:20px auto 30px}
-footer{padding:28px 0 50px;color:#657188;font:11px "JetBrains Mono";display:flex;justify-content:space-between}
-.terminal-section .terminal{max-width:900px;margin:auto;transform:none} #cli{height:280px;overflow:auto} #command{background:transparent;border:0;outline:0;color:white;font:13px "JetBrains Mono";width:70%}
+.contact{padding:110px 0 80px} .contact-box{border:1px solid var(--line);border-radius:30px;padding:70px 55px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(96,165,250,.1),transparent 50%),#0a1020} .contact-box h2{font-size:clamp(44px,7.5vw,92px)} .contact-box p{color:var(--muted);max-width:580px;margin:20px auto 30px}
+footer{padding:28px 0 50px;color:#657188;font:11px "JetBrains Mono";display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.terminal-section .terminal{max-width:940px;margin:auto;transform:none} #cli{height:320px;overflow:auto} #command{background:transparent;border:0;outline:0;color:white;font:13px "JetBrains Mono";width:75%}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease} .reveal.show{opacity:1;transform:none}
 @keyframes pulse{50%{transform:scale(1.35);opacity:.6}} @keyframes blink{50%{opacity:0}} @keyframes flow{0%{opacity:.25;transform:scaleX(.7)}50%{opacity:1}100%{opacity:.25;transform:scaleX(.7)}}
-@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:45px}.terminal{transform:none}.stats,.skills,.learn{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.arch-flow{grid-template-columns:1fr}.arrowline{display:none}.navlinks{display:none}.section-head{display:block}}
-@media(max-width:560px){.container{width:min(100% - 28px,var(--max))}.stats,.skills,.learn{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.hero{padding-top:120px}.contact-box{padding:45px 22px}footer{display:block}footer span{display:block;margin-top:7px}}
+@media(max-width:1024px){.capabilities{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:42px}.terminal{transform:none}.stats,.learn{grid-template-columns:repeat(2,1fr)}.projects,.project-layers,.arch-pillars{grid-template-columns:1fr}.card.featured{grid-column:auto}.arch-flow{grid-template-columns:1fr}.arrowline{display:none}.navlinks{display:none}.menu-toggle{display:inline-flex}.section-head{display:block}.section-head p{margin-top:12px}}
+@media(max-width:560px){.container{width:min(100% - 28px,var(--max))}.stats,.learn{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.hero{padding-top:116px}.profile-card{grid-template-columns:96px 1fr;gap:14px;padding:14px}.profile-photo{width:96px;height:120px}.contact-box{padding:45px 22px}footer{display:block}footer span{display:block;margin-top:7px}}
 
 .journey{border:1px solid var(--line);border-radius:28px;padding:28px;background:linear-gradient(145deg,rgba(15,23,42,.9),rgba(7,11,22,.92));box-shadow:0 25px 80px rgba(0,0,0,.25)}
 .journey-intro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:11px "JetBrains Mono";color:#708099;border-bottom:1px solid var(--line);padding-bottom:22px}
@@ -103,24 +140,26 @@ footer{padding:28px 0 50px;color:#657188;font:11px "JetBrains Mono";display:flex
 .idea-card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.3)}
 .idea-number{font:11px "JetBrains Mono";color:#59677f}.idea-label,.cap-label{font:10px "JetBrains Mono";color:var(--cyan)}
 .idea-card h3{font-size:19px;line-height:1.2;margin:11px 0 8px}.idea-card p{font-size:13px;color:var(--muted)}
-.capabilities{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.capability{display:grid;grid-template-columns:45px 1fr;gap:17px;padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(14,21,40,.75),rgba(8,12,24,.75));transition:.3s}
+.capabilities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.capability{display:grid;grid-template-columns:45px 1fr;gap:16px;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(14,21,40,.75),rgba(8,12,24,.75));transition:.3s}
 .capability:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.22)}
-.cap-icon{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:19px;background:#0b1222}
-.capability h3{font-size:21px;margin:7px 0 7px}.capability p{font-size:13px;color:var(--muted)}
-.stack-strip{margin-top:16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;display:flex;gap:25px;align-items:center;flex-wrap:wrap}
-.stack-strip>span{font:10px "JetBrains Mono";color:#66758e}.stack-strip div{display:flex;gap:8px;flex-wrap:wrap}.stack-strip b{font:11px "JetBrains Mono";font-weight:400;color:#aebbd0;background:#0b1222;border:1px solid var(--line);padding:6px 8px;border-radius:7px}
+.cap-icon{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:18px;background:#0b1222}
+.capability h3{font-size:19px;margin:7px 0 7px}.capability p{font-size:13px;color:var(--muted)}
+.stack-strip{margin-top:16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.stack-strip>span{font:10px "JetBrains Mono";color:#66758e;min-width:155px}.stack-strip div{display:flex;gap:8px;flex-wrap:wrap;flex:1}.stack-strip b{font:11px "JetBrains Mono";font-weight:400;color:#aebbd0;background:#0b1222;border:1px solid var(--line);padding:6px 8px;border-radius:7px}
 @keyframes traceMove{0%{width:0;opacity:.2}45%{width:100%;opacity:1}75%,100%{width:100%;opacity:.15}}
 @media(max-width:900px){.trace{grid-template-columns:1fr;gap:12px}.trace-line{display:none}.trace-step{display:grid;grid-template-columns:38px 1fr;gap:14px}.trace-icon{grid-row:span 2;margin:0}.engineering-grid,.capabilities{grid-template-columns:1fr}.journey-intro strong{width:100%;margin-left:0}}
-
 
 .ai-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
 .ai-loop,.ai-tools,.ai-principle{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(15,23,42,.82),rgba(7,11,22,.9))}
 .ai-loop{padding:25px}.ai-loop-head{display:flex;align-items:center;gap:9px;font:10px "JetBrains Mono";color:#6f7e97;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.ai-step{display:grid;grid-template-columns:42px 1fr;gap:15px;padding:16px 12px;border:1px solid transparent;border-radius:14px;transition:.3s}
+.ai-step{display:grid;grid-template-columns:42px 1fr;gap:15px;padding:14px 12px;border:1px solid transparent;border-radius:14px;transition:.3s;cursor:pointer}
 .ai-step:hover,.ai-step.active{background:rgba(96,165,250,.05);border-color:rgba(96,165,250,.18)}
 .ai-step>b{font:11px "JetBrains Mono";color:var(--cyan);padding-top:2px}.ai-step strong{display:block;font-size:15px}.ai-step span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-.ai-connector{width:1px;height:16px;background:linear-gradient(var(--blue),transparent);margin-left:32px}
+.ai-connector{width:1px;height:14px;background:linear-gradient(var(--blue),transparent);margin-left:32px}
+.ai-insight{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:#080d1b}
+.ai-insight span{font:10px "JetBrains Mono";color:var(--cyan);display:block}
+.ai-insight p{font-size:12px;color:#a9b6ca;margin-top:4px}
 .ai-side{display:grid;gap:16px}
 .ai-tools{padding:25px}.ai-label,.ai-principle>span{font:10px "JetBrains Mono";color:var(--cyan)}
 .ai-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -133,119 +172,220 @@ footer{padding:28px 0 50px;color:#657188;font:11px "JetBrains Mono";display:flex
 .ai-capabilities{margin-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:18px 20px;border:1px solid var(--line);border-radius:17px}
 .ai-capabilities>span{font:10px "JetBrains Mono";color:#64748b;margin-right:5px}.ai-capabilities b{font:10px "JetBrains Mono";font-weight:400;color:#aab8ce;background:#0b1222;border:1px solid var(--line);padding:7px 9px;border-radius:7px}
 @media(max-width:850px){.ai-layout{grid-template-columns:1fr}.ai-tool-grid{grid-template-columns:1fr}.ai-principle p{font-size:20px}}
-
 </style>
 </head>
 <body>
 <div id="grid"></div><div id="glow"></div><div class="noise"></div>
 
 <nav>
-  <a class="logo" href="#home">SS<span style="color:#64748b">.</span></a>
-  <div class="navlinks"><a href="#work">Work</a><a href="#architecture">Architecture</a><a href="#skills">Skills</a><a href="#ai">AI</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
-  <a class="navbtn" href="#terminal">Terminal ↗</a>
+  <a class="logo" href="#home" title="Shreedhar Suragond" aria-label="Shreedhar Suragond Home">
+    <img class="logo-avatar" src="assets/favicon.png" alt="Shreedhar Suragond">
+  </a>
+  <div class="navlinks">
+    <a href="#work">Work</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#engineering">Engineering</a>
+    <a href="#ai">AI</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    <a class="navbtn" href="#terminal">Terminal ↗</a>
+  </div>
 </nav>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#work">Work</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#engineering">Engineering</a>
+  <a href="#ai">AI</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div>
 
 <main id="home">
 <section class="hero">
 <div class="container hero-grid">
-  <div class="reveal">
-    <div class="eyebrow"><span class="dot"></span> AVAILABLE FOR OPPORTUNITIES</div>
-    <h1>Building <span class="gradient">useful software.</span></h1>
-    <p>I'm <b>Shreedhar Suragond</b>, a software engineer focused on frontend systems, backend services, APIs and product experiences that scale.</p>
+  <div class="hero-copy reveal">
+    <div class="eyebrow"><span class="dot"></span> FULL-STACK SOFTWARE ENGINEER · BANGALORE, INDIA</div>
+    <h1>Engineering <span class="gradient">full-stack systems.</span></h1>
+    <p>I'm <b>Shreedhar Shivanand Suragond</b>, a Full-Stack Software Engineer with nearly 2 years of experience building scalable <b>React.js &amp; TypeScript</b> interfaces, resilient backend services in <b>Java (Spring Boot)</b> &amp; <b>Go (Chi / Gin)</b>, and containerized cloud delivery with <b>Docker, Kubernetes &amp; GitHub Actions</b>.</p>
     <div class="actions">
-      <a class="btn primary magnetic" href="#work">View my work <span>↗</span></a>
-      <a class="btn magnetic" href="#contact">Let's talk</a>
+      <a class="btn primary magnetic" href="#work">Explore projects <span>↗</span></a>
+      <a class="btn magnetic" href="#contact">Get in touch</a>
     </div>
-    <div class="meta"><span>React</span><span>SvelteKit</span><span>TypeScript</span><span>Go</span></div>
+    <div class="meta">
+      <span>React.js · TypeScript</span>
+      <span>Java · Spring Boot</span>
+      <span>Go · Chi / Gin</span>
+      <span>Node.js · Express</span>
+      <span>Docker · Kubernetes</span>
+      <span>GitHub Actions · AWS</span>
+    </div>
   </div>
-  <div class="terminal reveal">
-    <div class="termbar"><i></i><i></i><i></i><span class="term-title">shreedhar@portfolio ~</span></div>
-    <div class="term-body" id="heroTerminal"></div>
+  <div class="hero-side">
+    <div class="profile-card reveal">
+      <img class="profile-photo" src="assets/profile.jpg" alt="Shreedhar Shivanand Suragond">
+      <div class="profile-info">
+        <div class="profile-kicker">FULL-STACK SOFTWARE ENGINEER</div>
+        <strong>Shreedhar Shivanand Suragond</strong>
+        <p>React.js · TypeScript · Java (Spring Boot) · Go (Chi / Gin) · Docker &amp; Kubernetes</p>
+        <div class="profile-meta"><span>Bangalore, India</span><span>Inspironlabs</span><span>~2 yrs exp</span></div>
+      </div>
+    </div>
+    <div class="terminal reveal">
+      <div class="termbar"><i></i><i></i><i></i><span class="term-title">shreedhar@fullstack ~</span></div>
+      <div class="term-body" id="heroTerminal"></div>
+    </div>
   </div>
 </div>
 </section>
 
 <section class="container stats reveal">
-  <div class="stat"><strong>6+</strong><span>Projects shipped</span></div>
-  <div class="stat"><strong>1+</strong><span>Years experience</span></div>
-  <div class="stat"><strong>4+</strong><span>Frontend ecosystems</span></div>
-  <div class="stat"><strong>∞</strong><span>Things still learning</span></div>
+  <div class="stat"><strong>~2</strong><span>Years full-stack experience</span></div>
+  <div class="stat"><strong>3</strong><span>Enterprise platforms shipped</span></div>
+  <div class="stat"><strong>Java · Go</strong><span>Spring Boot, Chi, Gin &amp; Node</span></div>
+  <div class="stat"><strong>K8s · CI</strong><span>Docker, Kubernetes &amp; GitHub Actions</span></div>
 </section>
 
 <section id="work" class="section">
 <div class="container">
- <div class="section-head reveal"><div><div class="kicker">01 / SELECTED WORK</div><h2>Products I've built.</h2></div><p>Real product work, focused on reusable architecture, complex interfaces and maintainable systems.</p></div>
+ <div class="section-head reveal"><div><div class="kicker">01 / SELECTED WORK</div><h2>Production platforms &amp; architecture.</h2></div><p>End-to-end engineering across React &amp; TypeScript interfaces, metadata-driven engines, Java &amp; Go APIs, automated testing, and containerized delivery. Click any card to inspect it in the terminal.</p></div>
  <div class="projects">
-<article class="card reveal tilt"><span class="project-no">05</span><span class="arrow">↗</span><h3>NYC - Mental Health Connect</h3><p>Mental health awareness application built with Angular, connecting people with accessible information, resources and location-aware experiences.</p><div class="tags"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Google Maps API</span><span class="tag">Map SDKs</span></div></article><article class="card reveal tilt"><span class="project-no">01</span><span class="arrow">↗</span><h3>DYP Form Builder</h3><p>Dynamic enterprise form builder with reusable sections, state management and configurable workflows.</p><div class="tags"><span class="tag">React</span><span class="tag">MobX</span><span class="tag">Redux Toolkit</span><span class="tag">MUI</span></div></article><article class="card reveal tilt"><span class="project-no">02</span><span class="arrow">↗</span><h3>Reuters Connect</h3><p>Production-focused frontend work for a large-scale content platform and complex user workflows.</p><div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Enterprise UI</span></div></article><article class="card reveal tilt"><span class="project-no">03</span><span class="arrow">↗</span><h3>Inspiron Form Builder</h3><p>Reusable form-building experiences designed around configurable components and maintainable UI architecture.</p><div class="tags"><span class="tag">React</span><span class="tag">Forms</span><span class="tag">Component Architecture</span></div></article><article class="card reveal tilt"><span class="project-no">04</span><span class="arrow">↗</span><h3>HRMS</h3><p>HR platform focused on dynamic forms, document generation, signatures and payroll workflows.</p><div class="tags"><span class="tag">SvelteKit</span><span class="tag">Go</span><span class="tag">APIs</span></div></article><article class="card reveal tilt"><span class="project-no">06</span><span class="arrow">↗</span><h3>Lead Generation Platform</h3><p>Lead generation application built with React and Node.js, using Strapi as a headless CMS to manage and deliver content through a flexible API-driven architecture.</p><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Strapi</span><span class="tag">Headless CMS</span></div></article>
+   <article class="card featured reveal tilt" data-cmd="project mhc" tabindex="0">
+     <div class="project-head"><span class="project-no">01</span><span class="project-role">Front-End Lead Developer</span><span class="project-scope">Healthcare Discovery · Geospatial &amp; Adaptive UX</span></div>
+     <span class="arrow">↗</span>
+     <h3>Mental Health Connect — Awareness &amp; Program Discovery Platform</h3>
+     <p class="project-summary">Responsive mental health awareness and resource discovery platform helping children, adults, and families find tailored programs via adaptive questionnaires, multi-faceted filtering, and interactive map-based search.</p>
+     <ul class="project-points">
+       <li><b>Architecture &amp; Leadership:</b> Led front-end architecture, defined folder structure and TypeScript component standards, reviewed PRs, and mentored peers on reusable React patterns.</li>
+       <li><b>Adaptive Questionnaire Engine:</b> Built a configurable branching questionnaire and recommendation flow mapping user responses dynamically to relevant programs.</li>
+       <li><b>Search &amp; Google Maps Integration:</b> Implemented keyword, category, audience, and location filters paired with Google Maps JS API (interactive markers, clustering, info windows).</li>
+       <li><b>State, Testing &amp; CI/CD:</b> Managed progress and filter state via Redux Toolkit + Axios REST integration; authored Jest &amp; React Testing Library suites shipped via Vite, Docker, GitHub Actions &amp; Jenkins.</li>
+     </ul>
+     <div class="project-layers">
+       <div class="project-layer"><span>FRONTEND &amp; STATE</span><small>React.js · TypeScript · Redux Toolkit · Tailwind CSS · Vite</small></div>
+       <div class="project-layer"><span>APIS &amp; MAPS</span><small>REST APIs · Axios · Google Maps JS API · Clustering</small></div>
+       <div class="project-layer"><span>QUALITY &amp; DELIVERY</span><small>Jest · React Testing Library · Docker · GitHub Actions · Jenkins</small></div>
+     </div>
+     <div class="tags"><span class="tag">React.js</span><span class="tag">TypeScript</span><span class="tag">Redux Toolkit</span><span class="tag">Tailwind CSS</span><span class="tag">Google Maps JS API</span><span class="tag">Axios</span><span class="tag">Jest &amp; RTL</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
+   </article>
+
+   <article class="card reveal tilt" data-cmd="project enterprise" tabindex="0">
+     <div class="project-head"><span class="project-no">02</span><span class="project-role">Senior React UI Developer</span><span class="project-scope">Metadata Engine · React + Java Spring Boot</span></div>
+     <span class="arrow">↗</span>
+     <h3>Enterprise Form Builder — Dynamic Form Management System</h3>
+     <p class="project-summary">Runtime JSON metadata-driven form platform allowing administrators to design, configure, and publish complex nested enterprise forms, lookup sources, and validation rules without code deployments.</p>
+     <ul class="project-points">
+       <li><b>Runtime Rendering &amp; Admin UI:</b> Built a React engine converting JSON metadata into dynamic sections, fields, and nested structures alongside an administrator builder UI.</li>
+       <li><b>Data Source &amp; Refer From:</b> Implemented API-backed Data Source lookups (taxonomy, NPI, address/ZIP) and cross-field Refer From reuse to eliminate duplicate data entry.</li>
+       <li><b>Multi-Entry &amp; Performance:</b> Engineered repeating Multi-Entry rows, conditional show/hide validation, and memoized selective re-rendering for deeply nested Redux state.</li>
+       <li><b>Java / Spring Boot APIs:</b> Partnered on Spring Boot REST endpoints and MongoDB persistence for form metadata, backed by Jest/RTL tests and Jenkins/Gradle pipelines.</li>
+     </ul>
+     <div class="tags"><span class="tag">React.js</span><span class="tag">TypeScript</span><span class="tag">Redux</span><span class="tag">Material UI</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MongoDB</span><span class="tag">Jest &amp; RTL</span><span class="tag">Jenkins</span><span class="tag">Gradle</span></div>
+   </article>
+
+   <article class="card reveal tilt" data-cmd="project dyp" tabindex="0">
+     <div class="project-head"><span class="project-no">03</span><span class="project-role">Full Stack Developer</span><span class="project-scope">Provider Credentialing · Full-Stack &amp; E-Sign</span></div>
+     <span class="arrow">↗</span>
+     <h3>DYP — Healthcare Provider Onboarding &amp; Management Platform</h3>
+     <p class="project-summary">Full-stack healthcare provider onboarding, credentialing, and approval platform managing doctors, hospitals, and pharmacists across specialties, locations, affiliations, licenses, and digital agreements.</p>
+     <ul class="project-points">
+       <li><b>Dynamic Forms &amp; Nested Tables:</b> Built reusable JSON-driven React components, conditional sections, save-and-continue flows, and nested multi-entry tables with MobX &amp; SCSS.</li>
+       <li><b>PDF &amp; HelloSign Workflows:</b> Built PDF upload and visual signature-coordinate placement with PDF.js, integrated with HelloSign / Dropbox Sign API for e-signing &amp; status webhooks.</li>
+       <li><b>Full-Stack Validation &amp; Approvals:</b> Implemented backend validation, document management, and multi-stage approval workflow APIs with PostgreSQL persistence.</li>
+       <li><b>Reliability &amp; Ops:</b> Covered form and agreement flows with Jest &amp; RTL tests and packaged builds for containerized CI/CD delivery.</li>
+     </ul>
+     <div class="tags"><span class="tag">React.js</span><span class="tag">TypeScript</span><span class="tag">MobX</span><span class="tag">SCSS</span><span class="tag">PDF.js</span><span class="tag">HelloSign API</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">Jest &amp; RTL</span><span class="tag">Docker</span></div>
+   </article>
  </div>
 </div>
 </section>
 
 <section id="architecture" class="section">
 <div class="container">
- <div class="section-head reveal"><div><div class="kicker">02 / ENGINEERING</div><h2>How the pieces connect.</h2></div><p>Think in systems, not isolated screens. Frontend, API, services and data working together.</p></div>
+ <div class="section-head reveal"><div><div class="kicker">02 / FULL-STACK ARCHITECTURE</div><h2>How the pieces connect.</h2></div><p>Designing across every layer—modular React UIs, strongly typed REST services in Java and Go, relational &amp; document storage, and automated Kubernetes delivery.</p></div>
  <div class="arch reveal">
   <div class="arch-flow">
-   <div class="node"><b>Client</b><small>React / SvelteKit</small></div><div class="arrowline"></div>
-   <div class="node"><b>API Layer</b><small>Go / REST</small></div><div class="arrowline"></div>
-   <div class="node"><b>Data</b><small>Services / DB</small></div>
+   <div class="node"><b>Frontend</b><small>React.js · Next.js · TS<br>Redux Toolkit · MobX</small></div><div class="arrowline"></div>
+   <div class="node"><b>Edge &amp; Routing</b><small>Nginx · AWS API Gateway<br>TLS · Load Balancing</small></div><div class="arrowline"></div>
+   <div class="node"><b>Backend APIs</b><small>Java Spring Boot<br>Go (Chi / Gin) · Node.js</small></div><div class="arrowline"></div>
+   <div class="node"><b>Data &amp; Platform</b><small>PostgreSQL · MongoDB<br>Docker · Kubernetes · AWS</small></div>
   </div>
-  <div class="arch-caption"><span>request → business logic → persistence</span><span>designed for change</span></div>
+  <div class="arch-pillars">
+    <div class="arch-pillar">
+      <span>JAVA ECOSYSTEM</span>
+      <h3>Spring Boot Services</h3>
+      <p>Layered REST APIs with Spring Web, Spring Data JPA, DTO validation, clean domain boundaries, and Gradle/Maven builds.</p>
+    </div>
+    <div class="arch-pillar">
+      <span>GO (GOLANG) ECOSYSTEM</span>
+      <h3>Chi &amp; Gin APIs</h3>
+      <p>Fast, concurrent HTTP services using Chi and Gin routers, composable middleware (auth, logging, CORS, recovery), and clean error contracts.</p>
+    </div>
+    <div class="arch-pillar">
+      <span>DEVOPS &amp; CLOUD</span>
+      <h3>Docker, K8s &amp; GitHub Actions</h3>
+      <p>Multi-stage container builds, Kubernetes Deployments/Services/Ingress, health probes, and automated GitHub Actions &amp; Jenkins CI/CD pipelines.</p>
+    </div>
+  </div>
+  <div class="arch-caption"><span>JSON metadata / UI → API gateway → Java &amp; Go microservices → PostgreSQL / MongoDB</span><span>containerized · tested · observable</span></div>
  </div>
 </div>
 </section>
 
-
-
 <section id="engineering" class="section">
 <div class="container">
  <div class="section-head reveal">
-  <div><div class="kicker">03 / HOW I ENGINEER</div><h2>From idea to production.</h2></div>
-  <p>Don't just look at the stack. Follow what happens when a real user presses a button.</p>
+  <div><div class="kicker">03 / HOW I ENGINEER</div><h2>From UI intent to Kubernetes.</h2></div>
+  <p>Inspect how a request moves end-to-end across frontend state, Go/Java backend services, database persistence, and CI/CD infrastructure.</p>
  </div>
 
  <div class="journey reveal">
    <div class="journey-intro">
      <span class="live-dot"></span>
-     <span>LIVE REQUEST TRACE</span>
-     <strong id="traceLabel">User submits a request</strong>
+     <span>FULL-STACK REQUEST TRACE</span>
+     <strong id="traceLabel">User interacts with dynamic React UI</strong>
    </div>
 
    <div class="trace">
-     <div class="trace-step active" data-title="User submits a request" data-detail="The interface validates input and creates a clean request boundary.">
+     <div class="trace-step active" data-title="User interacts with dynamic React UI" data-detail="React.js & TypeScript components render forms from JSON metadata, apply conditional rules, and validate inputs via React Hook Form, Formik, or Yup.">
        <div class="trace-icon">01</div>
-       <h3>Intent</h3>
-       <p>Interaction becomes a predictable request.</p>
+       <h3>UI &amp; Schema</h3>
+       <p>Metadata-driven React components &amp; validation.</p>
      </div>
      <div class="trace-line"><span></span></div>
-     <div class="trace-step" data-title="Traffic reaches the edge" data-detail="Nginx handles the edge, routing and connection concerns before the application sees the request.">
+     <div class="trace-step" data-title="State updates &amp; memoized rendering" data-detail="Redux Toolkit, RTK Query, or MobX updates normalized state slices while memoization and selective re-rendering keep deeply nested forms fast.">
        <div class="trace-icon">02</div>
-       <h3>Edge</h3>
-       <p>Routing, TLS and traffic enter through one controlled boundary.</p>
+       <h3>State &amp; Perf</h3>
+       <p>Predictable state &amp; selective re-renders.</p>
      </div>
      <div class="trace-line"><span></span></div>
-     <div class="trace-step" data-title="Business logic executes" data-detail="The backend owns rules, validation, authorization and domain behaviour.">
+     <div class="trace-step" data-title="Edge &amp; Go / Java API layer" data-detail="Requests pass through Nginx/API Gateway into Go (Chi / Gin) or Java (Spring Boot) handlers with structured middleware, auth checks, and schema validation.">
        <div class="trace-icon">03</div>
-       <h3>Service</h3>
-       <p>Business rules live where they can be tested and evolved.</p>
+       <h3>API Layer</h3>
+       <p>Java Spring Boot &amp; Go (Chi / Gin) routing.</p>
      </div>
      <div class="trace-line"><span></span></div>
-     <div class="trace-step" data-title="Data is read or changed" data-detail="Persistent data and fast-access state are used deliberately instead of making every request expensive.">
+     <div class="trace-step" data-title="Domain logic, integrations &amp; DB" data-detail="Services coordinate business workflows, Google Maps / PDF.js / HelloSign integrations, and transactional persistence across PostgreSQL and MongoDB.">
        <div class="trace-icon">04</div>
-       <h3>Data</h3>
-       <p>Persistence, caching and consistency become engineering decisions.</p>
+       <h3>Services &amp; DB</h3>
+       <p>Workflows, integrations &amp; persistence.</p>
      </div>
      <div class="trace-line"><span></span></div>
-     <div class="trace-step" data-title="Software reaches production" data-detail="The same system becomes a deployable artifact through containers and an automated delivery path.">
+     <div class="trace-step" data-title="CI/CD, Docker &amp; Kubernetes" data-detail="GitHub Actions and Jenkins run Jest/RTL/Playwright tests, build multi-stage Docker images, and roll out zero-downtime updates to Kubernetes &amp; AWS.">
        <div class="trace-icon">05</div>
-       <h3>Ship</h3>
-       <p>Build, package, deploy, observe — then improve.</p>
+       <h3>Ship &amp; Scale</h3>
+       <p>GitHub Actions, Docker &amp; Kubernetes.</p>
      </div>
    </div>
 
    <div class="trace-detail">
      <span>WHAT'S HAPPENING</span>
-     <p id="traceDetail">The interface validates input and creates a clean request boundary.</p>
+     <p id="traceDetail">React.js &amp; TypeScript components render forms from JSON metadata, apply conditional rules, and validate inputs via React Hook Form, Formik, or Yup.</p>
    </div>
  </div>
 
@@ -253,88 +393,90 @@ footer{padding:28px 0 50px;color:#657188;font:11px "JetBrains Mono";display:flex
    <article class="idea-card reveal">
      <div class="idea-number">01</div>
      <div>
-       <span class="idea-label">SYSTEM THINKING</span>
-       <h3>Design for the next change.</h3>
-       <p>I care about boundaries: what belongs in the UI, what belongs in a service, what should be cached, and what should remain the source of truth.</p>
+       <span class="idea-label">METADATA-DRIVEN FRONTENDS</span>
+       <h3>Configure complex UIs without hardcoding.</h3>
+       <p>Built runtime JSON form engines with Data Source API lookups, Refer From field reuse, Multi-Entry sections, and conditional validation rules in React &amp; TypeScript.</p>
      </div>
    </article>
 
    <article class="idea-card reveal">
      <div class="idea-number">02</div>
      <div>
-       <span class="idea-label">PRODUCTION MINDSET</span>
-       <h3>Code is only the beginning.</h3>
-       <p>A feature isn't finished when it works locally. It needs configuration, containers, networking, deployment and a path to recover when reality disagrees.</p>
+       <span class="idea-label">POLYGLOT BACKEND SERVICES</span>
+       <h3>Right backend runtime for the workload.</h3>
+       <p>Build enterprise domain services with Java &amp; Spring Boot, low-latency concurrent APIs in Go with Chi &amp; Gin, and lightweight BFF/API layers in Node.js &amp; Express.</p>
+     </div>
+   </article>
+
+   <article class="idea-card reveal">
+     <div class="idea-number">03</div>
+     <div>
+       <span class="idea-label">PERFORMANCE &amp; TESTABILITY</span>
+       <h3>Speed and confidence built into the UI.</h3>
+       <p>Combine memoization, code splitting, lazy loading, and list virtualization with Jest, React Testing Library, and Playwright suites before code reaches production.</p>
      </div>
    </article>
 
    <article class="idea-card reveal">
      <div class="idea-number">04</div>
      <div>
-       <span class="idea-label">INTEGRATIONS</span>
-       <h3>Connect products to real-world services.</h3>
-       <p>Maps, location data and managed backend platforms can turn a web interface into a useful product experience — with Google Maps APIs, Map SDKs, Firebase and Supabase.</p>
-     </div>
-   </article>
-
-<article class="idea-card reveal">
-     <div class="idea-number">03</div>
-     <div>
-       <span class="idea-label">ENGINEERING TRADE-OFFS</span>
-       <h3>Simple first. Scale with evidence.</h3>
-       <p>I prefer understandable systems, then introduce queues, caching, async processing or service separation when the problem actually calls for them.</p>
+       <span class="idea-label">CONTAINERS, K8S &amp; CI/CD</span>
+       <h3>Reproducible builds from commit to cluster.</h3>
+       <p>Package full-stack apps with multi-stage Dockerfiles, orchestrate workloads in Kubernetes, and automate test, build, and deployment pipelines via GitHub Actions &amp; Jenkins.</p>
      </div>
    </article>
  </div>
 </div>
 </section>
 
-
-
 <section id="ai" class="section">
 <div class="container">
  <div class="section-head reveal">
    <div><div class="kicker">04 / AI-ASSISTED ENGINEERING</div><h2>AI is my copilot,<br>not my autopilot.</h2></div>
-   <p>I use AI to move faster through exploration, implementation and problem solving — while keeping engineering judgment, review and ownership with me.</p>
+   <p>I use AI tooling to speed up exploration, full-stack scaffolding, and test authoring — while keeping system architecture, security, and production ownership with me.</p>
  </div>
 
  <div class="ai-layout">
    <div class="ai-loop reveal">
-     <div class="ai-loop-head"><span class="live-dot"></span><span>MY DEVELOPMENT LOOP</span></div>
-     <div class="ai-step active"><b>01</b><div><strong>Explore</strong><span>Understand unfamiliar code and break down problems.</span></div></div>
+     <div class="ai-loop-head"><span class="live-dot"></span><span>MY DEVELOPMENT LOOP (CLICK TO INSPECT)</span></div>
+     <div class="ai-step active" tabindex="0" data-insight="Map UI requirements, Spring Boot / Go API contracts, database schemas, and deployment constraints before writing code."><b>01</b><div><strong>Explore</strong><span>Understand requirements, existing codebases, and API contracts.</span></div></div>
      <div class="ai-connector"></div>
-     <div class="ai-step"><b>02</b><div><strong>Build</strong><span>Prototype implementations and accelerate repetitive work.</span></div></div>
+     <div class="ai-step" tabindex="0" data-insight="Accelerate TypeScript components, Go Chi/Gin handlers, Spring Boot DTOs, Dockerfiles, and GitHub Actions YAML workflows."><b>02</b><div><strong>Build</strong><span>Scaffold reusable UI components, backend handlers, and infra configs.</span></div></div>
      <div class="ai-connector"></div>
-     <div class="ai-step"><b>03</b><div><strong>Review</strong><span>Challenge the output, inspect assumptions and improve the design.</span></div></div>
+     <div class="ai-step" tabindex="0" data-insight="Audit state boundaries, re-render costs, SQL queries, concurrency safety, error handling, and Kubernetes resource limits."><b>03</b><div><strong>Review</strong><span>Inspect edge cases, re-render behaviour, and API security boundaries.</span></div></div>
      <div class="ai-connector"></div>
-     <div class="ai-step"><b>04</b><div><strong>Test</strong><span>Validate behaviour instead of trusting generated code blindly.</span></div></div>
+     <div class="ai-step" tabindex="0" data-insight="Verify UI flows with Jest, RTL &amp; Playwright, validate API endpoints in Postman, and run automated CI checks on every PR."><b>04</b><div><strong>Test</strong><span>Validate UI, API, and container behaviour before merging.</span></div></div>
      <div class="ai-connector"></div>
-     <div class="ai-step"><b>05</b><div><strong>Ship</strong><span>The final decision and production ownership stay with the engineer.</span></div></div>
+     <div class="ai-step" tabindex="0" data-insight="Own the GitHub Actions / Jenkins pipeline, Docker image tags, Kubernetes rollouts, and production observability."><b>05</b><div><strong>Ship</strong><span>Final engineering judgment and production ownership stay human.</span></div></div>
+     <div class="ai-insight">
+       <span>STEP DETAIL</span>
+       <p id="aiInsight">Map UI requirements, Spring Boot / Go API contracts, database schemas, and deployment constraints before writing code.</p>
+     </div>
    </div>
 
    <div class="ai-side reveal">
      <div class="ai-tools">
        <span class="ai-label">TOOLS I USE</span>
        <div class="ai-tool-grid">
-         <div class="ai-tool"><span class="ai-orb">C</span><div><strong>Claude Code</strong><small>Codebase exploration & implementation</small></div></div>
-         <div class="ai-tool"><span class="ai-orb">Cu</span><div><strong>Cursor</strong><small>AI-assisted coding workflow</small></div></div>
-         <div class="ai-tool"><span class="ai-orb">G</span><div><strong>ChatGPT</strong><small>Reasoning, debugging & exploration</small></div></div>
-         <div class="ai-tool"><span class="ai-orb">A</span><div><strong>Antigravity</strong><small>AI-assisted development workflow</small></div></div>
+         <div class="ai-tool"><span class="ai-orb">GH</span><div><strong>GitHub Copilot</strong><small>In-editor completions &amp; refactoring</small></div></div>
+         <div class="ai-tool"><span class="ai-orb">Cu</span><div><strong>Cursor</strong><small>Multi-file full-stack workflows</small></div></div>
+         <div class="ai-tool"><span class="ai-orb">C</span><div><strong>Claude Code</strong><small>Architecture &amp; codebase analysis</small></div></div>
+         <div class="ai-tool"><span class="ai-orb">A</span><div><strong>Antigravity</strong><small>Agentic engineering workflows</small></div></div>
        </div>
      </div>
 
      <div class="ai-principle">
        <span>ENGINEERING RULE</span>
-       <p>Use AI to accelerate the work — never outsource understanding.</p>
-       <div class="ai-equation"><span>AI speed</span><b>+</b><span>Human judgment</span><b>+</b><span>Testing</span><b>→</b><strong>Production</strong></div>
+       <p>Use AI to accelerate delivery — never outsource architectural understanding.</p>
+       <div class="ai-equation"><span>AI speed</span><b>+</b><span>Full-stack rigor</span><b>+</b><span>CI / Tests</span><b>→</b><strong>Production</strong></div>
      </div>
    </div>
  </div>
 
  <div class="ai-capabilities reveal">
    <span>AI helps me with</span>
-   <b>Code generation</b><b>Refactoring</b><b>Debugging</b><b>Tests</b><b>Documentation</b>
-   <b>Code review</b><b>Architecture discussions</b><b>SQL</b><b>DevOps troubleshooting</b><b>Git workflows</b>
+   <b>React &amp; TypeScript</b><b>Spring Boot &amp; Go APIs</b><b>Jest &amp; RTL tests</b><b>SQL &amp; schema design</b>
+   <b>Dockerfiles &amp; K8s YAML</b><b>GitHub Actions CI</b><b>Performance tuning</b><b>Code reviews</b>
  </div>
 </div>
 </section>
@@ -342,64 +484,99 @@ footer{padding:28px 0 50px;color:#657188;font:11px "JetBrains Mono";display:flex
 <section id="skills" class="section">
 <div class="container">
  <div class="section-head reveal">
-   <div><div class="kicker">05 / CAPABILITY MAP</div><h2>What I can own.</h2></div>
-   <p>Technology is the material. These are the engineering problems I want to solve with it.</p>
+   <div><div class="kicker">05 / CAPABILITY MAP</div><h2>What I can own end-to-end.</h2></div>
+   <p>Full-stack capabilities spanning modern React ecosystems, Java &amp; Go backend engineering, databases, automated testing, and cloud-native DevOps.</p>
  </div>
 
  <div class="capabilities">
    <div class="capability reveal">
      <span class="cap-icon">↗</span>
-     <div><span class="cap-label">BUILD</span><h3>Product interfaces</h3><p>Complex forms, workflows, reusable components and responsive experiences that stay maintainable as features grow.</p></div>
+     <div><span class="cap-label">FRONTEND</span><h3>React, TS &amp; Form Engines</h3><p>React.js, TypeScript, Next.js, Angular, Redux Toolkit, RTK Query, MobX, Material UI, Tailwind CSS, Ant Design, SCSS, Storybook &amp; JSON schema-driven forms.</p></div>
+   </div>
+   <div class="capability reveal">
+     <span class="cap-icon">☕</span>
+     <div><span class="cap-label">JAVA BACKEND</span><h3>Java &amp; Spring Boot</h3><p>Layered REST APIs with Java, Spring Boot, Spring Web/MVC, Spring Data JPA, request validation, Gradle/Maven builds, and MongoDB / PostgreSQL integration.</p></div>
+   </div>
+   <div class="capability reveal">
+     <span class="cap-icon">⚡</span>
+     <div><span class="cap-label">GO BACKEND</span><h3>Go with Chi &amp; Gin</h3><p>High-throughput REST services in Golang using Chi and Gin routers, custom middleware (auth, logging, recovery), clean JSON contracts, and goroutine concurrency.</p></div>
    </div>
    <div class="capability reveal">
      <span class="cap-icon">⌁</span>
-     <div><span class="cap-label">SERVE</span><h3>Backend systems</h3><p>APIs, domain logic, authentication, realtime flows and background work with clear responsibilities.</p></div>
+     <div><span class="cap-label">DATA &amp; APIS</span><h3>Node, Databases &amp; Integrations</h3><p>Node.js, Express.js, PostgreSQL, MongoDB, REST &amp; SOAP APIs, Axios, Google Maps JS API, PDF.js signature placement, and HelloSign / Dropbox Sign workflows.</p></div>
    </div>
    <div class="capability reveal">
      <span class="cap-icon">◇</span>
-     <div><span class="cap-label">MODEL</span><h3>Data & performance</h3><p>Schema design, transactions, caching and query behaviour treated as part of the product rather than an afterthought.</p></div>
+     <div><span class="cap-label">QUALITY</span><h3>Testing &amp; Performance</h3><p>Jest, React Testing Library, Playwright, ESLint, Prettier, code splitting, lazy loading, memoization, list virtualization, Lighthouse, and React DevTools.</p></div>
    </div>
    <div class="capability reveal">
      <span class="cap-icon">△</span>
-     <div><span class="cap-label">OPERATE</span><h3>Production delivery</h3><p>Containerized services, reverse proxies, Linux environments and repeatable delivery paths from commit to deployment.</p></div>
+     <div><span class="cap-label">DEVOPS &amp; CLOUD</span><h3>Docker, K8s &amp; GitHub Actions</h3><p>Containerization with Docker, Kubernetes orchestration (Deployments, Services, Ingress), GitHub Actions &amp; Jenkins CI/CD, Nginx, Linux, and AWS (S3, CloudFront, Lambda, API Gateway).</p></div>
    </div>
  </div>
 
  <div class="stack-strip reveal">
-   <span>CURRENT TOOLBOX</span>
-   <div><b>React</b><b>Angular</b><b>SvelteKit</b><b>TypeScript</b><b>Go</b><b>Node.js</b><b>PostgreSQL</b><b>Redis</b><b>Firebase</b><b>Supabase</b><b>Google Maps API</b><b>Map SDKs</b><b>Docker</b><b>Nginx</b><b>Linux</b></div>
+   <span>FRONTEND &amp; STATE</span>
+   <div><b>React.js</b><b>TypeScript</b><b>JavaScript (ES6+)</b><b>Next.js</b><b>Angular</b><b>Redux Toolkit</b><b>RTK Query</b><b>Redux Thunk</b><b>MobX</b><b>Tailwind CSS</b><b>Material UI</b><b>Ant Design</b><b>SCSS</b><b>Storybook</b><b>React Hook Form</b><b>Formik</b><b>Yup</b></div>
+ </div>
+ <div class="stack-strip reveal">
+   <span>JAVA, GO &amp; NODE BACKEND</span>
+   <div><b>Java</b><b>Spring Boot</b><b>Spring Web / MVC</b><b>Spring Data JPA</b><b>Go (Golang)</b><b>Chi</b><b>Gin</b><b>Node.js</b><b>Express.js</b><b>REST APIs</b><b>SOAP APIs</b><b>Gradle</b></div>
+ </div>
+ <div class="stack-strip reveal">
+   <span>DATA, INTEGRATIONS &amp; QA</span>
+   <div><b>PostgreSQL</b><b>MongoDB</b><b>Google Maps JS API</b><b>PDF.js</b><b>HelloSign API</b><b>Axios</b><b>Jest</b><b>React Testing Library</b><b>Playwright</b><b>ESLint</b><b>Prettier</b><b>Vite</b><b>Webpack</b></div>
+ </div>
+ <div class="stack-strip reveal">
+   <span>DEVOPS, CONTAINERS &amp; CLOUD</span>
+   <div><b>Docker</b><b>Kubernetes</b><b>GitHub Actions</b><b>Jenkins</b><b>AWS S3</b><b>CloudFront</b><b>Lambda</b><b>API Gateway</b><b>Nginx</b><b>Linux</b><b>Git</b><b>Bitbucket</b></div>
  </div>
 </div>
 </section>
 
-
 <section class="section">
 <div class="container">
- <div class="section-head reveal"><div><div class="kicker">06 / PRINCIPLES</div><h2>How I think about software.</h2></div></div>
+ <div class="section-head reveal"><div><div class="kicker">06 / SELECTED ACHIEVEMENTS</div><h2>Impact delivered.</h2></div></div>
  <div class="learn">
-  <div class="lesson reveal"><b>01</b><h3>Understand first</h3><p>Break complex requirements into smaller systems and clear user flows.</p></div>
-  <div class="lesson reveal"><b>02</b><h3>Design for reuse</h3><p>Prefer reusable components and patterns over copy-paste implementations.</p></div>
-  <div class="lesson reveal"><b>03</b><h3>Keep boundaries clear</h3><p>Separate UI, business logic, APIs and data responsibilities.</p></div>
-  <div class="lesson reveal"><b>04</b><h3>Ship and improve</h3><p>Build production-focused software, learn from it and iterate.</p></div>
+  <div class="lesson reveal"><b>01</b><h3>Adaptive discovery</h3><p>Delivered a branching mental health questionnaire &amp; Google Maps-based program discovery platform.</p></div>
+  <div class="lesson reveal"><b>02</b><h3>Metadata form engine</h3><p>Built a runtime JSON form-rendering engine eliminating hardcoded enterprise form duplication.</p></div>
+  <div class="lesson reveal"><b>03</b><h3>Full-stack workflows</h3><p>Implemented Data Source lookups, PDF.js e-sign placement, HelloSign APIs &amp; backend validation.</p></div>
+  <div class="lesson reveal"><b>04</b><h3>Performance &amp; CI/CD</h3><p>Optimized nested forms via memoization and automated builds with Docker, K8s, Jenkins &amp; GitHub Actions.</p></div>
  </div>
 </div>
 </section>
 
 <section id="experience" class="section">
 <div class="container">
- <div class="section-head reveal"><div><div class="kicker">07 / JOURNEY</div><h2>Experience & growth.</h2></div></div>
+ <div class="section-head reveal"><div><div class="kicker">07 / EXPERIENCE &amp; EDUCATION</div><h2>Journey so far.</h2></div></div>
  <div class="timeline">
-<div class="titem reveal"><div class="tdate">Apr 2025 – Present</div><h3>Software Developer</h3><div class="company">Inspiron Labs</div><p>Building enterprise web applications and reusable product systems.</p></div><div class="titem reveal"><div class="tdate">sep 2024</div><h3>Web Development Intern</h3><div class="company">Grid Controller of India</div><p>Worked on web technology and application development.</p></div><div class="titem reveal"><div class="tdate">Aug 2024</div><h3>Full Stack Intern</h3><div class="company">TekkyBench</div><p>Worked across frontend and backend development.</p></div><div class="titem reveal"><div class="tdate">Dec 2020 - Jul 2024</div><h3>B.E. Computer Science</h3><div class="company"></div><p>Computer Science engineering foundation.</p></div>
+   <div class="titem reveal">
+     <div class="tdate">Apr 2025 – Present</div>
+     <h3>Full-Stack Software Engineer</h3>
+     <div class="company">Inspironlabs · Nearly 2 years of software development experience</div>
+     <ul class="tlist">
+       <li><b>Mental Health Connect (Front-End Lead Developer):</b> Defined component architecture, built branching questionnaires, recommendation flows, multi-filter search, Google Maps discovery, and Jest/RTL test suites.</li>
+       <li><b>Enterprise Form Builder (Senior React UI Developer):</b> Built a runtime JSON metadata form engine, Admin UI, Data Source &amp; Refer From features, Multi-Entry sections, memoized Redux optimization, and Java/Spring Boot API integration.</li>
+       <li><b>DYP Healthcare Provider Platform (Full Stack Developer):</b> Built reusable JSON form components, nested tables, PDF.js signature placement, HelloSign API integration, MobX state, and backend validation &amp; approval workflows.</li>
+       <li><b>Backend &amp; DevOps Engineering:</b> Built and maintained REST services across Java (Spring Boot), Go (Chi / Gin), and Node.js with PostgreSQL/MongoDB, containerized with Docker, orchestrated on Kubernetes, and shipped via GitHub Actions &amp; Jenkins.</li>
+     </ul>
+   </div>
+   <div class="titem reveal">
+     <div class="tdate">Dec 2020 – Jul 2024</div>
+     <h3>Bachelor of Engineering (B.E.) in Computer Science and Engineering</h3>
+     <div class="company">Govt. SKSJT Institute, Bangalore</div>
+     <p>Computer Science &amp; Engineering undergraduate foundation in algorithms, operating systems, databases, computer networks, and full-stack software engineering.</p>
+   </div>
  </div>
 </div>
 </section>
 
 <section id="terminal" class="section terminal-section">
 <div class="container">
- <div class="section-head reveal"><div><div class="kicker">08 / INTERACTIVE</div><h2>Talk to my terminal.</h2></div><p>Try <code>help</code>, <code>projects</code>, <code>architecture</code>, <code>devops</code>, <code>leadgen</code> or <code>project leadgen</code>.</p></div>
+ <div class="section-head reveal"><div><div class="kicker">08 / INTERACTIVE</div><h2>Talk to my terminal.</h2></div><p>Try <code>help</code>, <code>projects</code>, <code>java</code>, <code>go</code>, <code>kubernetes</code>, <code>docker</code>, <code>cicd</code>, or <code>project mhc</code>.</p></div>
  <div class="terminal reveal">
   <div class="termbar"><i></i><i></i><i></i><span class="term-title">interactive-shell</span></div>
-  <div class="term-body" id="cli"><div id="output"><span class="dim">Type "help" to get started.</span></div><br><span class="prompt">$ </span><input id="command" autocomplete="off" autofocus></div>
+  <div class="term-body" id="cli"><div id="output"><span class="dim">Type "help" to get started.</span></div><br><span class="prompt">$ </span><input id="command" autocomplete="off" aria-label="Interactive terminal command"></div>
  </div>
 </div>
 </section>
@@ -409,7 +586,7 @@ footer{padding:28px 0 50px;color:#657188;font:11px "JetBrains Mono";display:flex
  <div class="contact-box reveal">
   <div class="kicker">09 / CONTACT</div>
   <h2>Let's build<br><span class="gradient">something useful.</span></h2>
-  <p>Have an interesting problem, product idea or opportunity? I'd love to hear about it.</p>
+  <p>Full-Stack Software Engineer in Bangalore, India — open to React, TypeScript, Java (Spring Boot), Go (Chi / Gin), and Cloud-Native roles.</p>
   <div class="actions" style="justify-content:center">
     <a class="btn primary magnetic" href="mailto:shreedharsuragonds@gmail.com">Email me ↗</a>
     <a class="btn magnetic" href="https://github.com/ShreedharSuragond" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -420,7 +597,7 @@ footer{padding:28px 0 50px;color:#657188;font:11px "JetBrains Mono";display:flex
 </section>
 </main>
 
-<footer class="container"><span>© 2026 Shreedhar Suragond</span><span>Built with curiosity · React mindset · SvelteKit energy · Go backend thinking</span></footer>
+<footer class="container"><span>© 2026 Shreedhar Shivanand Suragond</span><span>Bangalore, India · React.js · TypeScript · Java (Spring Boot) · Go (Chi / Gin) · Docker &amp; Kubernetes</span></footer>
 
 <script>
 const glow=document.getElementById('glow');
@@ -429,25 +606,49 @@ window.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.st
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
+const menuToggle=document.getElementById('menuToggle');
+const mobileDrawer=document.getElementById('mobileDrawer');
+menuToggle.addEventListener('click',()=>{
+  const open=mobileDrawer.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded',String(open));
+});
+mobileDrawer.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    mobileDrawer.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded','false');
+  });
+});
+
 document.querySelectorAll('.card').forEach(card=>{
  card.addEventListener('pointermove',e=>{
    const r=card.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
    card.style.setProperty('--x',x+'px');card.style.setProperty('--y',y+'px');
  });
+ const openCmd=()=>{
+   const commandName=card.dataset.cmd;
+   if(!commandName)return;
+   document.getElementById('terminal').scrollIntoView({behavior:'smooth'});
+   runCommand(commandName);
+ };
+ card.addEventListener('click',openCmd);
+ card.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();openCmd();}
+ });
 });
+
 document.querySelectorAll('.tilt').forEach(card=>{
  card.addEventListener('pointermove',e=>{
    if(innerWidth<850)return;
    const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-   card.style.transform=`perspective(800px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-7px)`;
+   card.style.transform=`perspective(800px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-6px)`;
  });
  card.addEventListener('pointerleave',()=>card.style.transform='');
 });
+
 document.querySelectorAll('.magnetic').forEach(el=>{
  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.12}px)`});
  el.addEventListener('pointerleave',()=>el.style.transform='');
 });
-
 
 document.querySelectorAll('.trace-step').forEach(step=>{
   step.addEventListener('click',()=>{
@@ -458,22 +659,34 @@ document.querySelectorAll('.trace-step').forEach(step=>{
   });
 });
 
+document.querySelectorAll('.ai-step').forEach(step=>{
+  const activate=()=>{
+    document.querySelectorAll('.ai-step').forEach(s=>s.classList.remove('active'));
+    step.classList.add('active');
+    if(step.dataset.insight){
+      document.getElementById('aiInsight').textContent=step.dataset.insight;
+    }
+  };
+  step.addEventListener('click',activate);
+  step.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+});
+
 const heroLines=[
  '$ whoami',
- '> Shreedhar Suragond',
+ '> Shreedhar Shivanand Suragond',
  '',
- '$ status',
- '> <span class="ok">ONLINE</span>',
+ '$ role',
+ '> Full-Stack Software Engineer · Bangalore',
  '',
- '$ stack',
- '> React        <span class="ok">✓</span>',
- '> SvelteKit    <span class="ok">✓</span>',
- '> TypeScript   <span class="ok">✓</span>',
- '> Node.js      <span class="ok">✓</span>',
- '> Go           <span class="ok">✓</span>',
+ '$ frontend',
+ '> React.js · TypeScript · Redux · MobX  <span class="ok">✓</span>',
+ '$ backend',
+ '> Java (Spring Boot) · Go (Chi / Gin)   <span class="ok">✓</span>',
+ '$ devops',
+ '> Docker · Kubernetes · GitHub Actions  <span class="ok">✓</span>',
  '',
  '$ mission',
- '> build → ship → learn → repeat <span class="cursor"></span>'
+ '> architect → build → test → ship <span class="cursor"></span>'
 ];
 const ht=document.getElementById('heroTerminal');
 let hi=0;
@@ -481,569 +694,349 @@ function typeHero(){
  if(hi>=heroLines.length)return;
  const line=heroLines[hi++];
  ht.innerHTML+=line+'<br>';
- setTimeout(typeHero,line===''?120:80);
+ setTimeout(typeHero,line===''?120:75);
 }
-setTimeout(typeHero,500);
+setTimeout(typeHero,450);
 
 const out=document.getElementById('output'), cmd=document.getElementById('command');
 const responses={
   help:`Available commands:
 
-  about          → professional overview
-  projects       → complete project portfolio
-  project leadgen→ Lead Generation Platform details
-  project hrms   → HRMS details
-  project dyp    → DYP Form Builder details
-  project nyc    → NYC Mental Health Connect details
-  skills         → technical skill map
-  stack          → current technology stack
-  architecture   → system architecture
-  systemdesign   → system design approach
-  frontend       → frontend engineering
-  backend        → backend engineering
-  api            → APIs and integrations
-  database       → database approach
-  devops         → production and infrastructure
-  docker         → Docker workflow
-  linux          → Linux/server approach
-  cicd           → CI/CD pipeline
-  ai             → AI-assisted engineering
-  experience     → professional experience
-  journey        → engineering journey
-  forms          → form-builder expertise
-  integrations   → external integrations
-  philosophy     → engineering principles
-  contact        → contact information
-  clear          → clear terminal
+  about              → full-stack engineer overview
+  projects           → all 3 production platforms
+  project mhc        → Mental Health Connect deep dive
+  project enterprise → Enterprise Form Builder deep dive
+  project dyp        → DYP Healthcare Onboarding deep dive
+  achievements       → selected engineering achievements
+  skills             → complete full-stack skill map
+  stack              → core technology toolbox
+  architecture       → full-stack system architecture
+  frontend           → React, TypeScript & form systems
+  backend            → Java (Spring Boot), Go (Chi/Gin), Node & DBs
+  java               → Java & Spring Boot backend engineering
+  go                 → Go (Golang) with Chi & Gin frameworks
+  integrations       → Google Maps, PDF.js, HelloSign & APIs
+  testing            → Jest, RTL, Playwright & code quality
+  performance        → optimization & build tooling
+  devops             → Docker, Kubernetes, GitHub Actions & AWS
+  docker             → containerization & multi-stage builds
+  kubernetes         → Kubernetes deployments, services & ingress
+  cicd               → GitHub Actions & Jenkins pipelines
+  ai                 → AI-assisted engineering workflow
+  experience         → professional experience
+  education          → academic background
+  contact            → contact information
+  clear              → clear terminal`,
 
-Try: project leadgen, architecture, devops, or systemdesign`,
+  about:`> Shreedhar Shivanand Suragond — Full-Stack Software Engineer (Bangalore, India)
 
-  about:`> Shreedhar Suragond
-
-Software engineer focused on frontend systems, backend services, APIs and product architecture.
+Software Engineer with nearly 2 years of experience building scalable
+React.js & TypeScript frontends, Java (Spring Boot) & Go (Chi / Gin)
+backend APIs, and containerized cloud deployments.
 
 Core focus:
-  • Frontend engineering
-  • Backend APIs
-  • Reusable architecture
-  • System design
-  • Integrations
-  • Containerized deployment
-  • AI-assisted development
+  • Frontend: React.js, TypeScript, Next.js, Redux Toolkit, MobX, JSON Form Engines
+  • Backend:  Java (Spring Boot), Go (Chi, Gin), Node.js (Express), PostgreSQL, MongoDB
+  • DevOps:   Docker, Kubernetes, GitHub Actions, Jenkins, AWS, Nginx, Linux
+  • Quality:  Jest, React Testing Library, Playwright, Memoization, Lighthouse`,
 
-Engineering loop:
-  Understand → Design → Build → Test → Ship → Improve`,
+  projects:`PRODUCTION PLATFORMS
 
-  projects:`SELECTED PROJECTS
+  01  Mental Health Connect (Front-End Lead Developer)
+      React.js · TypeScript · Redux Toolkit · Tailwind CSS · Google Maps JS API
+      Adaptive branching questionnaires, recommendation mapping, multi-filter
+      search, Google Maps clustering, Jest/RTL tests, Docker & GitHub Actions.
 
-  01  DYP Form Builder
-      React · MobX · Redux Toolkit · MUI
-      Dynamic enterprise form builder with reusable sections,
-      state management and configurable workflows.
+  02  Enterprise Form Builder (Senior React UI Developer)
+      React.js · TypeScript · Redux · Material UI · Java · Spring Boot · MongoDB
+      Runtime JSON metadata form-rendering engine, Admin UI, Data Source API
+      lookups, Refer From reuse, Multi-Entry sections & conditional rules.
 
-  02  Reuters Connect
-      React · TypeScript · Enterprise UI
-      Production-focused frontend work for a large-scale
-      content platform and complex user workflows.
+  03  DYP — Healthcare Provider Onboarding Platform (Full Stack Developer)
+      React.js · TypeScript · MobX · SCSS · PDF.js · HelloSign API · PostgreSQL
+      Provider registration & approval workflows, nested multi-entry tables,
+      PDF signature-coordinate placement, HelloSign e-signing & backend logic.
 
-  03  Inspiron Form Builder
-      React · Forms · Component Architecture
-      Reusable form-building experiences designed around
-      configurable components and maintainable UI architecture.
+Type "project mhc", "project enterprise", or "project dyp" for full details.`,
 
-  04  HRMS
-      SvelteKit · Go · APIs
-      HR platform focused on dynamic forms, document generation,
-      signatures and payroll workflows.
+  'project mhc':`MENTAL HEALTH CONNECT — Awareness & Program Discovery Platform
+Role: Front-End Lead Developer
 
-  05  NYC - Mental Health Connect
-      Angular · TypeScript · Google Maps API · Map SDKs
-      Mental health awareness application with accessible
-      information, resources and location-aware experiences.
+  • Led front-end architecture, folder structure, coding standards & PR reviews
+  • Built reusable React & TypeScript components styled with Tailwind CSS
+  • Engineered configurable branching questionnaire & recommendation flow
+  • Built program search & detail views (keyword, category, audience, location)
+  • Integrated Google Maps JS API (markers, clustering, info windows)
+  • Managed progress, filters & results via Redux Toolkit + Axios REST APIs
+  • Authored Jest & React Testing Library suites; automated Vite/Docker CI builds
 
-  06  Lead Generation Platform
-      React · Node.js · Strapi · Headless CMS
-      Lead generation application using Strapi to manage and
-      deliver content through a flexible API-driven architecture.`,
+Stack:
+  React.js · TypeScript · JavaScript (ES6+) · Redux Toolkit · Tailwind CSS
+  Google Maps JavaScript API · REST APIs · Axios · Jest · RTL · Vite
+  Docker · GitHub Actions · Jenkins · Git`,
 
-  skills:`TECHNICAL SKILLS
+  'project enterprise':`ENTERPRISE FORM BUILDER — Dynamic Form Management System
+Role: Senior React UI Developer · Java & Spring Boot
 
-  Frontend
-    React · Angular · SvelteKit · TypeScript
-    MobX · Redux Toolkit · MUI
-    Forms · Component Architecture · Enterprise UI
+  • Built runtime React rendering engine converting JSON metadata into sections,
+    fields, and deeply nested structures
+  • Developed Admin UI for configuring forms, fields, nesting & validation rules
+  • Implemented Data Source lookups (taxonomy, NPI, address / ZIP-code APIs)
+  • Built Refer From reuse & Multi-Entry rows (licenses, locations, affiliations)
+  • Optimized deeply nested Redux state via memoization & selective re-rendering
+  • Collaborated on Java & Spring Boot REST APIs backed by MongoDB persistence
 
-  Backend
-    Node.js · Go · REST APIs
-    Business Logic · Authentication · Background Work
+Stack:
+  React.js · TypeScript · Redux · Material UI · JSON Metadata
+  Java · Spring Boot · MongoDB · REST APIs · Jest · RTL · Jenkins · Gradle`,
 
-  Data
-    PostgreSQL · Redis
-    Schema Design · Transactions · Caching · Query Behaviour
+  'project dyp':`DYP — Healthcare Provider Onboarding & Management Platform
+Role: Full Stack Developer (Frontend, Backend & Workflows)
 
-  Integrations
-    Strapi · Firebase · Supabase
-    Google Maps API · Map SDKs
+  • Built reusable React components for JSON-driven provider onboarding forms
+  • Developed nested & multi-entry tables for specialties, services, locations,
+    affiliations, and licenses
+  • Built conditional sections, inline validation, and save-and-continue flows
+  • Implemented PDF upload & signature-coordinate placement using PDF.js
+  • Integrated HelloSign API to send agreements & track digital signature status
+  • Managed onboarding state with MobX and styled responsive UIs with SCSS
+  • Implemented backend validation, document management & approval workflow APIs
 
-  DevOps
-    Docker · Nginx · Linux · CI/CD
-    Networking · Environment Configuration
-    Containerized Deployment`,
+Stack:
+  React.js · TypeScript · MobX · SCSS · PDF.js · HelloSign API
+  REST APIs · Axios · PostgreSQL · Jest · RTL · Webpack · Docker · Jenkins`,
 
-  stack:`CURRENT TOOLBOX
+  achievements:`SELECTED ACHIEVEMENTS
 
-  React          Angular        SvelteKit
-  TypeScript     Node.js        Go
-  PostgreSQL     Redis           Strapi
-  Firebase       Supabase        Google Maps API
-  Docker         Nginx          Linux
+  01  Delivered an adaptive mental health questionnaire and program discovery
+      experience with Google Maps-based location search.
 
-  Engineering style:
-  reusable components + clear boundaries + production delivery`,
+  02  Built a metadata-driven form-rendering engine to support configurable
+      forms and reduce reliance on hardcoded sections.
 
-  architecture:`SYSTEM ARCHITECTURE
+  03  Implemented Data Source, Refer From, and Multi Entry capabilities for
+      complex healthcare provider data capture.
 
-              ┌─────────────────────┐
-              │       Client        │
-              │ React / SvelteKit   │
-              └──────────┬──────────┘
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │      API Layer      │
-              │     REST / Go       │
-              └──────────┬──────────┘
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │      Services       │
-              │ Business / Domain   │
-              └──────────┬──────────┘
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │    Data / Storage   │
-              │ PostgreSQL / Redis  │
-              └─────────────────────┘
+  04  Integrated PDF agreement setup (PDF.js) and electronic signing
+      (HelloSign API) into full-stack provider onboarding workflows.
 
-  Keep UI, business logic, APIs and data responsibilities clear.
-  Add caching, async processing or service separation when needed.`,
+  05  Improved rendering of deeply nested forms using memoization and
+      selective component updates, paired with automated CI/CD delivery.`,
 
-  systemdesign:`SYSTEM DESIGN APPROACH
+  skills:`FULL-STACK TECHNICAL SKILLS
 
-  01. Understand the user flow
-      Identify inputs, outputs and important state transitions.
+  Frontend:     React.js, TypeScript, JavaScript (ES6+), Next.js, Angular,
+                Redux Toolkit, RTK Query, Redux Thunk, MobX, Material UI,
+                Ant Design, Tailwind CSS, SCSS, Styled Components, Storybook
+  Forms & QA:   JSON Schema Forms, React Hook Form, Formik, Yup,
+                Jest, React Testing Library, Playwright, ESLint, Prettier
+  Java Backend: Java, Spring Boot, Spring Web/MVC, Spring Data JPA, Gradle
+  Go Backend:   Go (Golang), Chi, Gin, net/http, Middleware, Concurrency
+  Node & Data:  Node.js, Express.js, REST & SOAP APIs, PostgreSQL, MongoDB
+  Integrations: Google Maps JavaScript API, PDF.js, HelloSign / Dropbox Sign
+  DevOps/Cloud: Docker, Kubernetes, GitHub Actions, Jenkins, Nginx, Linux,
+                AWS (S3, CloudFront, Lambda, API Gateway), Vite, Webpack`,
 
-  02. Define boundaries
-      Separate UI concerns from business logic and persistence.
+  stack:`CORE TOOLBOX
 
-  03. Design the API
-      Keep request/response contracts predictable and maintainable.
+  Frontend:  React.js · TypeScript · Next.js · Redux Toolkit · MobX · Tailwind / MUI
+  Java:      Java · Spring Boot · Spring Data JPA · Gradle
+  Go:        Go (Golang) · Chi · Gin · net/http
+  Node/Data: Node.js · Express.js · PostgreSQL · MongoDB
+  DevOps:    Docker · Kubernetes · GitHub Actions · Jenkins · AWS · Nginx
+  Quality:   Jest · React Testing Library · Playwright · Lighthouse`,
 
-  04. Model the data
-      Consider schemas, relationships, indexes and consistency.
+  architecture:`FULL-STACK SYSTEM ARCHITECTURE
 
-  05. Think about performance
-      Use caching, pagination and efficient queries when useful.
-
-  06. Design for operations
-      Configuration, containers, networking, deployment and recovery
-      are part of the system.
-
-  07. Ship incrementally
-      Start simple, measure behaviour and add complexity only when
-      the product actually needs it.`,
+  [Client: React.js / Next.js / TypeScript]
+      ├─ JSON Schema / Metadata Engine + Form Validation
+      └─ Redux Toolkit / RTK Query / MobX
+            │
+            ▼
+  [Edge: Nginx / AWS API Gateway]
+            │
+            ▼
+  [Backend Services]
+      ├─ Java + Spring Boot (Enterprise Domain & Metadata APIs)
+      ├─ Go + Chi / Gin (Fast Concurrent REST Services)
+      └─ Node.js + Express (Integrations & BFF)
+            │
+            ▼
+  [Data & Infrastructure]
+      ├─ PostgreSQL · MongoDB
+      └─ Docker · Kubernetes · GitHub Actions · Jenkins · AWS`,
 
   frontend:`FRONTEND ENGINEERING
 
-  Ecosystems:
-    React · Angular · SvelteKit
+  Frameworks:  React.js, Next.js, Angular (working knowledge)
+  State:       Redux Toolkit, RTK Query, Redux Thunk, MobX, Context API
+  UI & Style:  Material UI, Ant Design, Tailwind CSS, SCSS, Styled Components, Storybook
+  Forms:       Runtime JSON metadata engines, React Hook Form, Formik, Yup
 
   Focus:
-    • Complex forms and workflows
-    • Reusable components
-    • State management
-    • Enterprise UI
-    • Responsive experiences
-    • API-driven interfaces
-    • Maintainable component architecture
+  • Accessible, responsive, cross-browser interfaces
+  • Memoized nested state & maintainable component architecture`,
 
-  Principle:
-  Build interfaces that remain understandable as features grow.`,
+  backend:`BACKEND & DATA ENGINEERING
 
-  backend:`BACKEND ENGINEERING
+  Java:
+    Java · Spring Boot · Spring Web/MVC · Spring Data JPA · Gradle
+    • Layered REST APIs, DTO validation, metadata & workflow persistence
 
-  Technologies:
-    Node.js · Go
+  Go (Golang):
+    Go · Chi · Gin · net/http
+    • Idiomatic REST services, composable middleware, structured routing,
+      context cancellation & goroutine concurrency
 
-  Responsibilities:
-    • REST APIs
-    • Business logic
-    • Validation
-    • Authentication
-    • Domain behaviour
-    • Background processing
-    • Data access
-    • External integrations
+  Node.js & Databases:
+    Node.js · Express.js · PostgreSQL · MongoDB · REST & SOAP APIs`,
 
-  Boundary:
-    UI → API → Business Logic → Data
+  java:`JAVA & SPRING BOOT BACKEND
 
-  Goal:
-  Keep backend responsibilities explicit and testable.`,
+  Core stack:
+    Java · Spring Boot · Spring Web / MVC · Spring Data JPA · Gradle
 
-  api:`API & INTEGRATION LAYER
+  Engineering focus:
+    • Clean Controller → Service → Repository boundaries
+    • Request/DTO validation & consistent API error contracts
+    • Relational (PostgreSQL) & document (MongoDB) metadata persistence
+    • Containerized Spring Boot builds automated via Jenkins & GitHub Actions`,
 
-  Patterns:
-    REST
-    Request validation
-    Predictable response contracts
-    Service boundaries
-    External API integration
+  go:`GO (GOLANG) — CHI & GIN SERVICES
 
-  Portfolio integrations:
-    • Google Maps API
-    • Map SDKs
-    • Firebase
-    • Supabase
-    • Strapi Headless CMS
+  Core stack:
+    Go · Chi (go-chi/chi) · Gin (gin-gonic/gin) · net/http
 
-  Principle:
-  Keep provider-specific logic behind clear application boundaries.`,
+  Engineering focus:
+    • Clean route grouping & RESTful resource handlers
+    • Middleware pipelines (auth, request ID, structured logging, CORS, recovery)
+    • Fast JSON serialization, context timeouts & concurrent worker patterns
+    • Lightweight multi-stage scratch/alpine Docker images for Kubernetes`,
 
-  database:`DATA ENGINEERING
+  integrations:`API & THIRD-PARTY INTEGRATIONS
 
-  PostgreSQL
-    • Relational data modelling
-    • Transactions
-    • Query behaviour
-    • Persistence
+  • Google Maps JavaScript API — interactive markers, clustering, info windows
+  • PDF.js — PDF uploads & visual signature-coordinate placement
+  • HelloSign / Dropbox Sign — agreement dispatch & signature status tracking
+  • REST & SOAP APIs — Axios, Fetch, RTK Query with loading & error states
+  • Data Source lookups — taxonomy, NPI, address & ZIP-code APIs`,
 
-  Redis
-    • Fast-access state
-    • Caching
-    • Performance-sensitive workloads
+  testing:`TESTING & QUALITY
 
-  Approach:
-  Treat data modelling, consistency and query performance as part
-  of product design — not an afterthought.`,
+  Frameworks & Tools:
+    Jest · React Testing Library · Playwright · ESLint · Prettier
 
-  devops:`DEVOPS & PRODUCTION
+  Coverage focus:
+    • Branching questionnaire & recommendation flows
+    • Program search filters & Google Maps components
+    • Metadata-driven form rendering, validation & agreement workflows`,
 
-  Development
-      ↓
-  Build
-      ↓
-  Containerize
-      ↓
-  Configure
-      ↓
-  Deploy
-      ↓
-  Observe
-      ↓
-  Improve
+  performance:`PERFORMANCE & BUILD TOOLING
 
-  Technologies:
-    Docker · Nginx · Linux · CI/CD
+  Techniques:
+    Code splitting · Lazy loading · Memoization · List virtualization
+    Selective re-rendering for deeply nested Redux form state
 
-  Production concerns:
-    • Environment configuration
-    • Reverse proxy
-    • Networking
-    • Containerized services
-    • Repeatable deployment
-    • Recovery paths
+  Tooling:
+    Lighthouse · React DevTools · Vite · Webpack · Babel · npm · Gradle`,
 
-  Rule:
-  A feature is not finished just because it works locally.`,
+  devops:`DEVOPS, CONTAINERS & CLOUD
+
+  Containers & Orchestration:
+    Docker (multi-stage builds, Compose) · Kubernetes (Deployments, Services, Ingress)
+
+  CI/CD & Cloud:
+    GitHub Actions · Jenkins · AWS (S3, CloudFront, Lambda, API Gateway) · Nginx · Linux`,
 
   docker:`DOCKER WORKFLOW
 
-  Source Code
-      ↓
-  Build Application
-      ↓
-  Create Container Image
-      ↓
-  Configure Environment
-      ↓
-  Run Container
-      ↓
-  Connect Services
-      ↓
-  Reverse Proxy / Nginx
-      ↓
-  Deploy
+  • Multi-stage Dockerfiles for lean React/Nginx, Java Spring Boot & Go binaries
+  • Docker Compose for local full-stack orchestration (UI + API + PostgreSQL/MongoDB)
+  • Reproducible runtime configuration via environment variables & healthchecks`,
 
-  Goal:
-  Reproducible environments, isolated services and a consistent
-  path from development to production.`,
+  kubernetes:`KUBERNETES (K8S) WORKFLOW
 
-  linux:`LINUX / SERVER
+  • Declarative manifests: Deployments, Services, Ingress & ConfigMaps/Secrets
+  • Liveness & readiness probes for zero-downtime rolling updates
+  • Resource requests/limits & horizontal scaling for API workloads`,
 
-  Focus:
-    • Application processes
-    • Environment configuration
-    • Networking
-    • Containers
-    • Reverse proxies
-    • Deployment workflows
-    • Troubleshooting
+  cicd:`CI/CD — GITHUB ACTIONS & JENKINS
 
-  Production mindset:
-  Understand what is running, where it is running, how services
-  communicate and how the system recovers when something fails.`,
+  Git Commit → Lint & Typecheck → Jest / RTL / API Tests → Docker Build & Push → Deploy to Kubernetes / AWS
 
-  cicd:`CI/CD PIPELINE
-
-  Developer
-      ↓
-  Git commit
-      ↓
-  CI validation
-      ↓
-  Build
-      ↓
-  Container image
-      ↓
-  Deployment
-      ↓
-  Application running
-
-  Goal:
-  Reduce manual deployment work and create a repeatable path
-  from source code to production.`,
+  • Automated PR validation gates with GitHub Actions workflows
+  • Build & deployment pipelines with Jenkins & Gradle/Vite`,
 
   ai:`AI-ASSISTED ENGINEERING
 
-  01  Explore
-      Understand unfamiliar code and break down problems.
+  Tools: GitHub Copilot · Cursor · Claude Code · Antigravity
 
-  02  Build
-      Prototype implementations and accelerate repetitive work.
-
-  03  Review
-      Challenge generated output and inspect assumptions.
-
-  04  Test
-      Validate behaviour instead of trusting generated code blindly.
-
-  05  Ship
-      Final engineering decisions and production ownership stay
-      with the engineer.
-
-  Tools:
-    Claude Code · Cursor · ChatGPT · Antigravity
-
-  AI helps with:
-    Code generation · Refactoring · Debugging · Tests
-    Documentation · Code review · Architecture · SQL
-    DevOps troubleshooting · Git workflows`,
-
-  experience:`EXPERIENCE
-
-  Apr 2025 – Present
-    Software Developer @ Inspiron Labs
-    Building enterprise web applications and reusable product systems.
-
-  Sep 2024
-    Web Development Intern @ Grid Controller of India
-    Worked on web technology and application development.
-
-  Aug 2024
-    Full Stack Intern @ TekkyBench
-    Worked across frontend and backend development.`,
-
-  journey:`ENGINEERING JOURNEY
-
-  Foundations
-      ↓
-  Frontend Development
-      ↓
-  Enterprise UI & Forms
-      ↓
-  Backend APIs
-      ↓
-  System Design
-      ↓
-  Integrations
-      ↓
-  DevOps & Production
-      ↓
-  AI-Assisted Engineering
-
-  Current direction:
-  Build useful software → understand the system → ship it properly.`,
-
-  leadgen:`LEAD GENERATION PLATFORM
-
-  Architecture:
-
-  React
-      ↓
-  Node.js
-      ↓
-  Strapi Headless CMS
-      ↓
-  Content / Lead Data
-
-  Frontend
-    React-based product interface.
-
-  Backend
-    Node.js application layer handling application behaviour
-    and communication with backend services.
-
-  CMS
-    Strapi provides a flexible headless CMS layer for managing
-    and delivering content through APIs.
-
-  Engineering angle:
-    • API-driven architecture
-    • Headless CMS integration
-    • Separation of presentation and content management
-    • Flexible content delivery
-    • React + Node.js full-stack workflow`,
-
-  hrms:`HRMS
-
-  Stack:
-    SvelteKit · Go · APIs
-
-  Product focus:
-    • Dynamic forms
-    • Document generation
-    • Digital signatures
-    • Payroll workflows
-
-  Engineering focus:
-    Frontend workflows
-      ↓
-    API layer
-      ↓
-    Business services
-      ↓
-    Data / persistence`,
-
-  forms:`FORM-BUILDING SYSTEMS
-
-  DYP Form Builder
-    React · MobX · Redux Toolkit · MUI
-
-  Inspiron Form Builder
-    React · Forms · Component Architecture
-
-  Common themes:
-    • Reusable sections
-    • Configurable components
-    • State management
-    • Dynamic workflows
-    • Maintainable UI architecture`,
-
-  integrations:`INTEGRATIONS
-
-  Google Maps API
-    Location-aware product experiences.
-
-  Map SDKs
-    Map-based interfaces and location features.
-
-  Firebase
-    Managed backend platform integration.
-
-  Supabase
-    Managed backend and data capabilities.
-
-  Strapi
-    Headless CMS and API-driven content delivery.
+  Loop:
+    Explore → Build → Review → Test → Ship
 
   Rule:
-  Keep external providers behind clean application boundaries.`,
+    Use AI to accelerate delivery while keeping architectural clarity,
+    testing rigour, and production ownership with the engineer.`,
 
-  philosophy:`ENGINEERING PRINCIPLES
+  experience:`PROFESSIONAL EXPERIENCE
 
-  01  Understand first
-      Break complex requirements into smaller systems and clear flows.
+  Inspironlabs | Apr 2025 – Present
+  Full-Stack Software Engineer (Nearly 2 years of software development experience)
 
-  02  Design for reuse
-      Prefer reusable components and patterns over duplication.
+  • Mental Health Connect — Front-End Lead Developer
+  • Enterprise Form Builder — Senior React UI Developer
+  • DYP Healthcare Provider Onboarding — Full Stack Developer
+  • Backend & DevOps — Java (Spring Boot), Go (Chi/Gin), Docker, K8s & GitHub Actions`,
 
-  03  Keep boundaries clear
-      Separate UI, business logic, APIs and data responsibilities.
+  education:`EDUCATION
 
-  04  Simple first
-      Introduce queues, caching or service separation when evidence
-      shows the problem actually requires them.
-
-  05  Ship and improve
-      Production software is a continuous learning loop.`,
+  Bachelor of Engineering (B.E.) in Computer Science and Engineering
+  Govt. SKSJT Institute, Bangalore | Dec 2020 – Jul 2024`,
 
   contact:`CONTACT
 
-  Email:
-    shreedharsuragonds@gmail.com
-
-  GitHub:
-    https://github.com/ShreedharSuragond
-
-  LinkedIn:
-    https://www.linkedin.com/in/shreedhar-suragond/
-
-  Status:
-    AVAILABLE FOR OPPORTUNITIES`,
-
-  'project leadgen':`LEAD GENERATION PLATFORM
-
-  Stack:
-    React · Node.js · Strapi · Headless CMS
-
-  Architecture:
-    React
-      ↓
-    Node.js
-      ↓
-    Strapi Headless CMS
-      ↓
-    Content / Lead Data
-
-  Focus:
-    API-driven architecture
-    Flexible content management
-    Headless CMS integration
-    Separation of presentation and content management`,
-
-  'project hrms':`HRMS
-
-  Stack:
-    SvelteKit · Go · APIs
-
-  Focus:
-    Dynamic forms · Document generation · Signatures · Payroll workflows.`,
-
-  'project dyp':`DYP FORM BUILDER
-
-  Stack:
-    React · MobX · Redux Toolkit · MUI
-
-  Dynamic enterprise form builder with reusable sections,
-  state management and configurable workflows.`,
-
-  'project nyc':`NYC - MENTAL HEALTH CONNECT
-
-  Stack:
-    Angular · TypeScript · Google Maps API · Map SDKs
-
-  Mental health awareness application with accessible information,
-  resources and location-aware experiences.`
+  Name:     Shreedhar Shivanand Suragond
+  Location: Bangalore, India
+  Email:    shreedharsuragonds@gmail.com
+  Phone:    +91 9164770935
+  GitHub:   https://github.com/ShreedharSuragond
+  LinkedIn: https://www.linkedin.com/in/shreedhar-suragond/`
 };
+
+responses['spring']=responses['java'];
+responses['golang']=responses['go'];
+responses['k8s']=responses['kubernetes'];
+responses['project nyc']=responses['project mhc'];
+responses['project mentalhealth']=responses['project mhc'];
+responses['project formbuilder']=responses['project enterprise'];
+
+function runCommand(raw){
+  const v=raw.trim().toLowerCase();
+  if(!v)return;
+  const line=document.createElement('div');
+  const promptSpan=document.createElement('span');
+  promptSpan.className='prompt';
+  promptSpan.textContent='$ ';
+  line.appendChild(promptSpan);
+  line.appendChild(document.createTextNode(v));
+  out.appendChild(line);
+
+  if(v==='clear'){
+    out.innerHTML='';
+  }else{
+    const r=document.createElement('div');
+    r.style.color='#9aa8bf';
+    r.style.whiteSpace='pre-wrap';
+    r.textContent=responses[v]||'command not found — try "help"';
+    out.appendChild(r);
+  }
+  document.getElementById('cli').scrollTop=99999;
+}
+
 cmd.addEventListener('keydown',e=>{
  if(e.key!=='Enter')return;
- const v=cmd.value.trim().toLowerCase();
- const line=document.createElement('div'); line.innerHTML='<span class="prompt">$ </span>'+v; out.appendChild(line);
- if(v==='clear')out.innerHTML='';
- else {const r=document.createElement('div');r.style.color='#9aa8bf';r.textContent=responses[v]||'command not found — try "help"';r.style.whiteSpace='pre-wrap';out.appendChild(r)}
- cmd.value=''; document.getElementById('cli').scrollTop=99999;
+ runCommand(cmd.value);
+ cmd.value='';
 });
 </script>
 </body>
